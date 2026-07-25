@@ -3,16 +3,14 @@ export interface Point {
     y: number;
 }
 
+export type ToolType = "brush" | "eraser";
+
 export interface Stroke {
-
     id: string;
-
-    tool: "brush" | "eraser";
-
+    tool: ToolType;
     color: string;
-
     size: number;
-
     points: Point[];
-
+    timestamp: number;
+    authorId?: string;
 }
