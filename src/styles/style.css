@@ -1,0 +1,87 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    overflow:hidden;
+    background:#f2f2f2;
+}
+
+/* Toolbar */
+
+#toolbar{
+
+    height:70px;
+
+    background:#222;
+
+    color:white;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:15px;
+
+    padding:15px;
+
+}
+
+#toolbar h2{
+
+    margin-right:25px;
+
+}
+
+button{
+
+    padding:10px 18px;
+
+    border:none;
+
+    border-radius:6px;
+
+    cursor:pointer;
+
+    background:#444;
+
+    color:white;
+
+    transition:.2s;
+
+}
+
+button:hover{
+
+    background:#666;
+
+}
+
+input[type=color]{
+
+    width:45px;
+
+    height:40px;
+
+    border:none;
+
+    cursor:pointer;
+
+}
+
+input[type=range]{
+
+    width:140px;
+
+}
+
+canvas{
+
+    display:block;
+
+    background:white;
+
+}
