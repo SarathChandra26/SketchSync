@@ -58,4 +58,16 @@ export type CanvasMessage =
           payload: {
               username: string;
           };
+      }
+    | {
+          messageId: string;
+          roomId: string;
+          userId: string;
+          timestamp: number;
+          type: "CURSOR";
+          payload: {
+              x: number;
+              y: number;
+              username: string;
+          };
       };

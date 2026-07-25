@@ -9,25 +9,130 @@
 
 body {
     overflow: hidden;
-    background: #121214;
+    background: #f9fafb;
     user-select: none;
+    color: #111827;
 }
 
-/* Modern Top-bar Toolbar */
+.hidden {
+    display: none !important;
+}
+
+/* Modal Overlay Join Room Screen */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(17, 24, 39, 0.6);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+}
+
+.modal-card {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 16px;
+    padding: 40px;
+    width: 100%;
+    max-width: 420px;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    color: #111827;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    text-align: center;
+}
+
+.modal-card h2 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: #4f46e5;
+}
+
+.modal-card p {
+    font-size: 0.9rem;
+    color: #4b5563;
+    line-height: 1.5;
+}
+
+.input-field {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    gap: 8px;
+}
+
+.input-field label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #4b5563;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.input-field input {
+    background: #ffffff;
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-size: 0.95rem;
+    color: #111827;
+    outline: none;
+    transition: all 0.15s ease;
+}
+
+.input-field input:focus {
+    border-color: #6366f1;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+}
+
+.primary-btn {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    background: #4f46e5;
+    color: white;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    box-shadow: 0 4px 10px rgba(79, 70, 229, 0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.primary-btn:hover {
+    background: #4338ca;
+}
+
+.primary-btn:active {
+    transform: translateY(0);
+}
+
+/* Modern Light Topbar Toolbar */
 #toolbar {
     position: fixed;
     top: 0;
     left: 0;
     width: 100%;
     height: 70px;
-    background: #1e1e22;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    color: #f3f4f6;
+    background: #ffffff;
+    border-bottom: 1px solid #e5e7eb;
+    color: #111827;
     display: flex;
     align-items: center;
     gap: 20px;
     padding: 0 24px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
     z-index: 1000;
 }
 
@@ -35,10 +140,52 @@ body {
     font-size: 1.15rem;
     font-weight: 700;
     letter-spacing: -0.02em;
-    background: linear-gradient(135deg, #a78bfa 0%, #818cf8 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    margin-right: 15px;
+    color: #4f46e5;
+    margin-right: 5px;
+}
+
+/* Connection Status Badge */
+.status-badge {
+    padding: 6px 12px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    border-radius: 20px;
+    letter-spacing: 0.05em;
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid transparent;
+    transition: all 0.15s ease;
+}
+
+.status-badge.connected {
+    background: rgba(16, 185, 129, 0.1);
+    color: #059669;
+    border-color: rgba(16, 185, 129, 0.2);
+}
+
+.status-badge.connecting,
+.status-badge.reconnecting {
+    background: rgba(245, 158, 11, 0.1);
+    color: #d97706;
+    border-color: rgba(245, 158, 11, 0.2);
+}
+
+.status-badge.disconnected,
+.status-badge.reconnect_failed {
+    background: rgba(239, 68, 68, 0.1);
+    color: #dc2626;
+    border-color: rgba(239, 68, 68, 0.2);
+}
+
+/* Info Tags */
+.info-tag {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #4b5563;
+    background: #f3f4f6;
+    border: 1px solid #e5e7eb;
+    padding: 6px 12px;
+    border-radius: 8px;
 }
 
 .tool-group {
@@ -50,51 +197,64 @@ body {
 .divider {
     width: 1px;
     height: 24px;
-    background: rgba(255, 255, 255, 0.12);
+    background: #e5e7eb;
 }
 
 button {
     padding: 8px 16px;
     font-size: 0.875rem;
     font-weight: 600;
-    border: 1px solid rgba(255, 255, 255, 0.05);
+    border: 1px solid #d1d5db;
     border-radius: 8px;
     cursor: pointer;
-    background: rgba(255, 255, 255, 0.04);
-    color: #e5e7eb;
-    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    background: #ffffff;
+    color: #374151;
+    transition: all 0.15s ease;
     display: flex;
     align-items: center;
     gap: 6px;
 }
 
-button:hover {
-    background: rgba(255, 255, 255, 0.08);
-    border-color: rgba(255, 255, 255, 0.15);
-    transform: translateY(-1px);
+button:hover:not(:disabled) {
+    background: #f9fafb;
+    border-color: #c4b5fd;
+    color: #4f46e5;
 }
 
-button:active {
-    transform: translateY(0);
+button:active:not(:disabled) {
+    background: #f3f4f6;
+}
+
+/* Accessibility Focus States */
+button:focus-visible,
+input:focus-visible {
+    outline: 2px solid #6366f1;
+    outline-offset: 2px;
+}
+
+/* Disabled States */
+button:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
 }
 
 /* Selected active state for tools */
 button.active {
-    background: #6366f1;
+    background: #4f46e5;
     color: white;
-    border-color: #6366f1;
-    box-shadow: 0 0 12px rgba(99, 102, 241, 0.4);
+    border-color: #4f46e5;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
 }
 
 /* Special buttons styling */
 .action-btn {
-    background: rgba(255, 255, 255, 0.02);
+    background: #ffffff;
 }
 
-.action-btn.danger:hover {
-    background: rgba(239, 68, 68, 0.15);
-    border-color: rgba(239, 68, 68, 0.3);
-    color: #f87171;
+.action-btn.danger:hover:not(:disabled) {
+    background: rgba(239, 68, 68, 0.05);
+    border-color: #fca5a5;
+    color: #b91c1c;
 }
 
 /* Color Picker */
@@ -104,12 +264,17 @@ input[type="color"] {
     appearance: none;
     width: 34px;
     height: 34px;
-    border: 1px solid rgba(255, 255, 255, 0.15);
+    border: 1px solid #d1d5db;
     border-radius: 8px;
     cursor: pointer;
     background: none;
     padding: 0;
     overflow: hidden;
+    transition: all 0.15s ease;
+}
+
+input[type="color"]:hover {
+    border-color: #9ca3af;
 }
 
 input[type="color"]::-webkit-color-swatch-wrapper {
@@ -124,11 +289,11 @@ input[type="color"]::-webkit-color-swatch {
 .tool-group label {
     font-size: 0.8rem;
     font-weight: 600;
-    color: #9ca3af;
+    color: #4b5563;
     margin-left: 8px;
 }
 
-/* Custom styled Range Input */
+/* Custom range input styling */
 input[type="range"] {
     -webkit-appearance: none;
     width: 120px;
@@ -143,7 +308,7 @@ input[type="range"]::-webkit-slider-runnable-track {
     width: 100%;
     height: 6px;
     cursor: pointer;
-    background: rgba(255, 255, 255, 0.15);
+    background: #e5e7eb;
     border-radius: 3px;
 }
 
@@ -151,22 +316,55 @@ input[type="range"]::-webkit-slider-thumb {
     height: 16px;
     width: 16px;
     border-radius: 50%;
-    background: #6366f1;
+    background: #4f46e5;
     cursor: pointer;
     -webkit-appearance: none;
     margin-top: -5px;
-    transition: background 0.15s, transform 0.15s;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+    transition: background 0.15s;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
 }
 
 input[type="range"]::-webkit-slider-thumb:hover {
-    background: #818cf8;
-    transform: scale(1.1);
+    background: #4338ca;
 }
 
-/* Canvas Styling */
+/* Toast Notifications Container */
+.toast-container {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    z-index: 3000;
+    pointer-events: none;
+}
+
+.toast {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    color: #111827;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    opacity: 0;
+    transition: opacity 0.25s ease-in-out;
+    pointer-events: auto;
+}
+
+.toast.show {
+    opacity: 1;
+}
+
+/* Canvas Styling - Excalidraw Light Grid */
 canvas {
     display: block;
-    background: #ffffff;
+    background-color: #ffffff;
+    background-image: 
+        radial-gradient(#e5e7eb 1.2px, transparent 1.2px);
+    background-size: 24px 24px;
+    background-position: 0 0;
     cursor: crosshair;
 }
