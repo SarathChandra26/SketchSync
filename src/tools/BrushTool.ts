@@ -1,60 +1,43 @@
 import type { Tool } from "./Tool";
+import type { Stroke } from "../models/Stroke";
 
 export class BrushTool implements Tool {
-
-    private ctx: CanvasRenderingContext2D;
-
     private drawing = false;
+    private currentStroke: Stroke | null = null;
+    private color = "#000000";
+    private size = 5;
 
-    constructor(ctx: CanvasRenderingContext2D) {
+    public onMouseDown(x: number, y: number): void {
+        this.drawing = true;
+        this.currentStroke = {
+            id: crypto.randomUUID(),
+            tool: "brush",
+            color: this.color,
+            size: this.size,
+            points: [{ x, y }],
+            timestamp: Date.now()
+        };
+    }
 
-        this.ctx = ctx;
+    public onMouseMove(x: number, y: number): void {
+        if (!this.drawing || !this.currentStroke) return;
+        this.currentStroke.points.push({ x, y });
+    }
 
-        this.ctx.lineCap = "round";
-        this.ctx.lineJoin = "round";
-        this.ctx.lineWidth = 5;
-        this.ctx.strokeStyle = "black";
+    public onMouseUp(): void {
+        this.drawing = false;
+        this.currentStroke = null;
+    }
 
+    public getCurrentStroke(): Stroke | null {
+        return this.currentStroke;
     }
 
     public setColor(color: string): void {
-
-        this.ctx.strokeStyle = color;
-
+        this.color = color;
     }
 
     public setSize(size: number): void {
-
-        this.ctx.lineWidth = size;
-
+        this.size = size;
     }
-
-    onMouseDown(x: number, y: number): void {
-
-        this.drawing = true;
-
-        this.ctx.beginPath();
-
-        this.ctx.moveTo(x, y);
-
-    }
-
-    onMouseMove(x: number, y: number): void {
-
-        if (!this.drawing) return;
-
-        this.ctx.lineTo(x, y);
-
-        this.ctx.stroke();
-
-    }
-
-    onMouseUp(): void {
-
-        this.drawing = false;
-
-        this.ctx.closePath();
-
-    }
-
 }
