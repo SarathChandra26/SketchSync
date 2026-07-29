@@ -278,26 +278,6 @@ https://sketchsync-qty9.onrender.com/
 
 ---
 
-# 📸 Screenshots
-
-## 🏠 Home Screen
-
-> *(Add screenshot here)*
-
----
-
-## 🎨 Collaborative Canvas
-
-> *(Add screenshot here)*
-
----
-
-## 👥 Multiple Users Drawing Together
-
-> *(Add screenshot here)*
-
----
-
 # 🔄 Application Workflow
 
 ```text
